@@ -1,0 +1,301 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px;
+  position: relative;
+}
+
+/* QR Code in top corner */
+.qr-code-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 100;
+  background: var(--card-bg);
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.qr-code-image {
+  width: 150px;
+  height: 150px;
+  border-radius: 8px;
+  background: white;
+  padding: 4px;
+}
+
+.qr-code-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 768px) {
+  .qr-code-container {
+    top: 10px;
+    right: 10px;
+    padding: 8px;
+  }
+  
+  .qr-code-image {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .qr-code-label {
+    font-size: 9px;
+  }
+}
+
+.app-container {
+  max-width: 1400px;
+  width: 100%;
+}
+
+.app-header {
+  text-align: center;
+  color: var(--text-primary);
+  margin-bottom: 40px;
+}
+
+.app-header h1 {
+  font-size: 56px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--neon-yellow);
+  text-shadow: 0 0 30px var(--neon-glow), 0 0 60px var(--neon-glow);
+  letter-spacing: -1px;
+}
+
+.last-update {
+  font-size: 14px;
+  color: var(--text-muted);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px;
+  background: var(--card-bg);
+  border-radius: 20px;
+  border: 1px solid var(--card-border);
+}
+
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 3px solid var(--card-border);
+  border-top: 3px solid var(--neon-yellow);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 24px;
+  box-shadow: 0 0 20px var(--neon-glow);
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading p {
+  color: var(--text-secondary);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.error {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 40px;
+  border: 1px solid var(--card-border);
+  text-align: center;
+}
+
+.error h3 {
+  color: #ff4757;
+  margin-bottom: 12px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.error p {
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.retry-button {
+  background: var(--neon-yellow);
+  color: var(--black);
+  border: none;
+  padding: 14px 32px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.retry-button:hover {
+  box-shadow: 0 0 30px var(--neon-glow);
+  transform: translateY(-2px);
+}
+
+.error-help {
+  margin-top: 30px;
+  text-align: left;
+  background: var(--dark-gray);
+  padding: 24px;
+  border-radius: 12px;
+  border-left: 4px solid var(--neon-yellow);
+}
+
+.error-help p {
+  margin-bottom: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.error-help ol {
+  margin-left: 20px;
+  color: var(--text-secondary);
+  line-height: 2;
+}
+
+.error-help code {
+  background: var(--card-border);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--neon-yellow);
+}
+
+.panels-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  width: 100%;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 1024px) {
+  .panels-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .app-header h1 {
+    font-size: 36px;
+  }
+}
+
+/* Reveal Mode Styles */
+.reveal-controls {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.reveal-button {
+  background: transparent;
+  color: var(--neon-yellow);
+  border: 2px solid var(--neon-yellow);
+  padding: 14px 32px;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.reveal-button:hover {
+  background: var(--neon-yellow);
+  color: var(--black);
+  box-shadow: 0 0 40px var(--neon-glow);
+  transform: scale(1.05);
+}
+
+.exit-reveal-button {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--card-border);
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.exit-reveal-button:hover {
+  border-color: var(--text-secondary);
+  color: var(--text-primary);
+}
+
+.judge-accuracy-button {
+  background: transparent;
+  color: var(--neon-yellow);
+  border: 2px solid var(--neon-yellow);
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.judge-accuracy-button:hover {
+  background: var(--neon-yellow);
+  color: var(--black);
+  box-shadow: 0 0 30px var(--neon-glow);
+  transform: translateY(-2px);
+}
+
+.app.reveal-mode {
+  background: linear-gradient(180deg, var(--black) 0%, #0f0f00 100%);
+}
+
+.reveal-subtitle {
+  font-size: 18px;
+  color: var(--text-secondary);
+  margin-top: 8px;
+  font-weight: 400;
+}
+
+.app.reveal-mode .app-header h1 {
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    text-shadow: 0 0 30px var(--neon-glow), 0 0 60px var(--neon-glow);
+  }
+  50% {
+    text-shadow: 0 0 50px var(--neon-glow), 0 0 100px var(--neon-glow), 0 0 150px var(--neon-glow);
+  }
+}

@@ -1,0 +1,238 @@
+.judge-accuracy-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.judge-accuracy-modal {
+  background: var(--card-bg);
+  border: 2px solid var(--neon-yellow);
+  border-radius: 24px;
+  padding: 32px;
+  max-width: 700px;
+  width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 0 60px rgba(230, 255, 0, 0.3);
+  animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.modal-header h2 {
+  color: var(--neon-yellow);
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.close-button {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 32px;
+  cursor: pointer;
+  padding: 0 8px;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+.close-button:hover {
+  color: var(--text-primary);
+}
+
+.modal-description {
+  background: rgba(230, 255, 0, 0.05);
+  border-left: 3px solid var(--neon-yellow);
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+.modal-description p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.judges-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.judge-item {
+  background: var(--dark-gray);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  animation: slideIn 0.5s ease forwards;
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.judge-item.top-three {
+  border: 1px solid var(--neon-yellow);
+  background: linear-gradient(135deg, var(--dark-gray) 0%, rgba(230, 255, 0, 0.05) 100%);
+}
+
+.judge-rank {
+  font-size: 28px;
+  min-width: 50px;
+  text-align: center;
+}
+
+.judge-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.judge-name-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.judge-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.alignment-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.alignment-badge.positive {
+  background: rgba(0, 255, 136, 0.15);
+  color: #00ff88;
+}
+
+.alignment-badge.negative {
+  background: rgba(255, 71, 87, 0.15);
+  color: #ff4757;
+}
+
+.correlation-bar-container {
+  width: 100%;
+  height: 8px;
+  background: var(--card-border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.correlation-bar {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.8s ease;
+}
+
+.correlation-bar.positive {
+  background: linear-gradient(90deg, var(--neon-yellow) 0%, #00ff88 100%);
+  box-shadow: 0 0 10px rgba(230, 255, 0, 0.4);
+}
+
+.correlation-bar.negative {
+  background: linear-gradient(90deg, #ff4757 0%, #ff6b7a 100%);
+  box-shadow: 0 0 10px rgba(255, 71, 87, 0.4);
+}
+
+.judge-stats {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+}
+
+.correlation-value {
+  color: var(--neon-yellow);
+  font-weight: 600;
+}
+
+.modal-footer {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--card-border);
+}
+
+.correlation-explainer {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+  margin: 0;
+}
+
+.correlation-explainer strong {
+  color: var(--text-secondary);
+}
+
+.no-data {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Scrollbar styling for modal */
+.judge-accuracy-modal::-webkit-scrollbar {
+  width: 6px;
+}
+
+.judge-accuracy-modal::-webkit-scrollbar-track {
+  background: var(--card-border);
+  border-radius: 3px;
+}
+
+.judge-accuracy-modal::-webkit-scrollbar-thumb {
+  background: var(--neon-yellow);
+  border-radius: 3px;
+}
+
